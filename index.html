@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thermodynamics Process Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">
+                <span class="icon">⚛️</span>
+                Thermodynamics Process Calculator
+            </h1>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="card input-section">
+                <h2 class="section-title">Configuration</h2>
+
+                <!-- Process and Fluid Selection -->
+                <div class="selection-grid">
+                    <div class="input-group">
+                        <label for="process-type">Process Type</label>
+                        <select id="process-type" class="select-input">
+                            <option value="">Select process...</option>
+                            <option value="constant-volume">Constant Volume (Isochoric)</option>
+                            <option value="constant-pressure">Constant Pressure (Isobaric)</option>
+                            <option value="polytropic">Polytropic (PV^n = const)</option>
+                            <option value="adiabatic">Adiabatic/Isentropic (Q = 0)</option>
+                            <option value="isothermal">Isothermal (T = const)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fluid-type">Fluid Type</label>
+                        <select id="fluid-type" class="select-input">
+                            <option value="">Select fluid...</option>
+                            <option value="air">Air (Ideal Gas)</option>
+                            <option value="methane">Methane (Ideal Gas)</option>
+                            <option value="steam">Steam (Real Fluid)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Process Description -->
+                <div id="process-description" class="process-description"></div>
+
+                <!-- Dynamic Parameters -->
+                <div id="parameters-container" class="parameters-container">
+                    <p class="placeholder-text">Select a process type to begin</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="calculate-btn" class="btn btn-primary" disabled>
+                        <span class="btn-icon">🧮</span>
+                        Calculate
+                    </button>
+                    <button id="reset-btn" class="btn btn-secondary">
+                        <span class="btn-icon">🔄</span>
+                        Reset
+                    </button>
+                </div>
+
+                <!-- Missing Parameters Alert -->
+                <div id="missing-params-alert" class="alert alert-info" style="display: none;">
+                    <div class="alert-icon">ℹ️</div>
+                    <div class="alert-content">
+                        <strong>Missing Parameters</strong>
+                        <p id="missing-params-text"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="card results-section" id="results-section" style="display: none;">
+                <h2 class="section-title">Results</h2>
+
+                <div class="results-grid">
+                    <!-- State 1 -->
+                    <div class="result-card">
+                        <h3 class="result-card-title">Initial State (1)</h3>
+                        <div id="state1-results" class="result-content"></div>
+                    </div>
+
+                    <!-- State 2 -->
+                    <div class="result-card">
+                        <h3 class="result-card-title">Final State (2)</h3>
+                        <div id="state2-results" class="result-content"></div>
+                    </div>
+
+                    <!-- Process Results -->
+                    <div class="result-card result-card-highlight">
+                        <h3 class="result-card-title">Process Results</h3>
+                        <div id="process-results" class="result-content"></div>
+                    </div>
+                </div>
+
+                <!-- Diagrams -->
+                <div class="diagrams-container">
+                    <h3 class="diagrams-title">Thermodynamic Diagrams</h3>
+                    <div class="diagrams-grid">
+                        <div class="diagram-wrapper">
+                            <h4 class="diagram-label">P-v Diagram</h4>
+                            <canvas id="pv-diagram" width="600" height="400"></canvas>
+                        </div>
+                        <div class="diagram-wrapper">
+                            <h4 class="diagram-label">T-s Diagram</h4>
+                            <canvas id="ts-diagram" width="600" height="400"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with modern web technologies • Supports 5 process types • 3 fluid types</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="calculator.js"></script>
+    <script src="visualizations.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
